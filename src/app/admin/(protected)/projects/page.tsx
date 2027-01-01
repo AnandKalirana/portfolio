@@ -34,6 +34,8 @@ function ProjectFields({ p }: { p?: P }) {
         <img src={p.image_url} alt="" className="h-24 w-auto border" style={{ borderColor: "var(--border)" }} />
       )}
       <Field label="…or image link" name="image_url" defaultValue={p?.image_url} hint="Leave as is to keep the current image. An upload replaces it; clearing this removes the image." />
+      <Field label="Hand note (optional)" name="note" defaultValue={p?.note} hint="Short line shown in handwriting, e.g. why you built it" />
+      <Field label="Outcome (optional)" name="outcome" defaultValue={p?.outcome} textarea rows={2} hint="One factual line about the result" />
       <div className="grid sm:grid-cols-2 gap-4">
         <Field label="Image background" name="screenshot_bg" defaultValue={p?.screenshot_bg ?? "#0F1923"} />
         <Field label="Accent colour" name="accent_color" defaultValue={p?.accent_color ?? "#C9822B"} />

@@ -20,6 +20,11 @@ function ExperienceFields({ e }: { e?: E }) {
         <Field label="Category" name="category" defaultValue={e?.category} />
       </div>
       <Field label="Description" name="description" defaultValue={e?.description} textarea required />
+      <Field label="Certificate note (optional)" name="cert_text" defaultValue={e?.cert_text} hint="e.g. Certificate ID and a short remark" />
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Field label="Certificate verify link" name="cert_url" defaultValue={e?.cert_url} />
+        <Field label="Certificate image path" name="cert_image" defaultValue={e?.cert_image} hint="e.g. /certs/name.jpg (file in /public/certs)" />
+      </div>
       <PublishedField checked={e?.published ?? true} />
     </>
   );
@@ -31,7 +36,7 @@ export default async function ExperienceAdmin() {
     <div className="space-y-4">
       <h1 className="text-3xl font-bold tracking-tight mb-2">Experience</h1>
       <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
-        Numbering and left/right placement on the timeline follow the order below.
+        The order below is newest first; entry numbers on the site count up from the oldest.
       </p>
       {items.map((e) => (
         <Item
