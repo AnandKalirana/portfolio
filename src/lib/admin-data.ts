@@ -3,11 +3,11 @@ import { sql } from "@/lib/db";
 
 export async function adminProjects() {
   return sql`SELECT id, name, category, description, technologies, tags, github_url, demo_url, image_url,
-    screenshot_bg, accent_color, published FROM projects ORDER BY sort_order, created_at`;
+    screenshot_bg, accent_color, note, outcome, published FROM projects ORDER BY sort_order, created_at`;
 }
 
 export async function adminExperiences() {
-  return sql`SELECT id, company, role, period, status, category, description, published
+  return sql`SELECT id, company, role, period, status, category, description, cert_text, cert_url, cert_image, published
     FROM experiences ORDER BY sort_order, created_at`;
 }
 

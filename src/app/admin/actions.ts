@@ -132,6 +132,8 @@ export async function saveProject(_p: FormState, f: FormData): Promise<FormState
       image: imageRef(f, "image_url"),
       bg: color(f, "screenshot_bg", "#0F1923"),
       accent: color(f, "accent_color", "#C9822B"),
+      note: str(f, "note", 200) || null,
+      outcome: str(f, "outcome", 300) || null,
       published: f.get("published") === "on",
     };
     const file = f.get("image_file");
@@ -146,6 +148,7 @@ export async function saveProject(_p: FormState, f: FormData): Promise<FormState
       await sql`UPDATE projects SET name=${name}, category=${data.category}, description=${data.description},
         technologies=${data.tech}, tags=${data.tags}, github_url=${data.github}, demo_url=${data.demo},
         image_url=${data.image}, screenshot_bg=${data.bg}, accent_color=${data.accent},
+        note=${data.note}, outcome=${data.outcome},
         published=${data.published}, updated_at=NOW() WHERE id=${id}`;
       if (old?.image_url && old.image_url !== data.image) await removeStoredAsset(old.image_url);
       return { ok: "Saved." };
@@ -155,9 +158,9 @@ export async function saveProject(_p: FormState, f: FormData): Promise<FormState
     if (taken.length) slug += "-" + Math.random().toString(36).slice(2, 6);
     const order = await nextOrder("projects");
     await sql`INSERT INTO projects (slug, name, category, description, technologies, tags, github_url, demo_url,
-      image_url, screenshot_bg, accent_color, published, sort_order, number)
+      image_url, screenshot_bg, accent_color, note, outcome, published, sort_order, number)
       VALUES (${slug}, ${name}, ${data.category}, ${data.description}, ${data.tech}, ${data.tags}, ${data.github},
-      ${data.demo}, ${data.image}, ${data.bg}, ${data.accent}, ${data.published}, ${order}, ${String(order).padStart(2, "0")})`;
+      ${data.demo}, ${data.image}, ${data.bg}, ${data.accent}, ${data.note}, ${data.outcome}, ${data.published}, ${order}, ${String(order).padStart(2, "0")})`;
     return { ok: "Project added." };
   });
 }
@@ -174,17 +177,21 @@ export async function saveExperience(_p: FormState, f: FormData): Promise<FormSt
       status: str(f, "status", 60) || null,
       category: str(f, "category", 60) || null,
       description: required(f, "description", "Description", 1500),
+      certText: str(f, "cert_text", 400) || null,
+      certUrl: httpUrl(f, "cert_url", "Certificate verify link"),
+      certImage: imageRef(f, "cert_image"),
       published: f.get("published") === "on",
     };
     if (id) {
       if (!isUuid(id)) throw new ValidationError("Invalid entry.");
       await sql`UPDATE experiences SET company=${v.company}, role=${v.role}, period=${v.period}, status=${v.status},
-        category=${v.category}, description=${v.description}, published=${v.published}, updated_at=NOW() WHERE id=${id}`;
+        category=${v.category}, description=${v.description}, cert_text=${v.certText}, cert_url=${v.certUrl},
+        cert_image=${v.certImage}, published=${v.published}, updated_at=NOW() WHERE id=${id}`;
       return { ok: "Saved." };
     }
     const order = await nextOrder("experiences");
-    await sql`INSERT INTO experiences (company, role, period, status, category, description, published, sort_order, number, side)
-      VALUES (${v.company}, ${v.role}, ${v.period}, ${v.status}, ${v.category}, ${v.description}, ${v.published}, ${order},
+    await sql`INSERT INTO experiences (company, role, period, status, category, description, cert_text, cert_url, cert_image, published, sort_order, number, side)
+      VALUES (${v.company}, ${v.role}, ${v.period}, ${v.status}, ${v.category}, ${v.description}, ${v.certText}, ${v.certUrl}, ${v.certImage}, ${v.published}, ${order},
       ${String(order).padStart(2, "0")}, ${order % 2 ? "left" : "right"})`;
     return { ok: "Experience added." };
   });

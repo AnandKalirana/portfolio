@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Anand Kalirana — IoT Engineer & Full-Stack Developer",
+  title: "Anand Kalirana — Full-Stack Developer",
   description:
-    "Engineering student passionate about IoT, full-stack development, and cybersecurity. Building secure connected systems at the intersection of hardware, software, and security.",
+    "Full-stack developer and IoT engineering student in Mumbai. I build web applications for real problems, with a security mindset. Open to internships.",
   keywords: [
     "Anand Kalirana",
     "IoT Engineer",
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://anandkalirana.dev",
     siteName: "Anand Kalirana",
-    title: "Anand Kalirana — IoT Engineer & Full-Stack Developer",
+    title: "Anand Kalirana — Full-Stack Developer",
     description:
-      "Engineering student passionate about IoT, full-stack development, and cybersecurity.",
+      "Full-stack developer and IoT engineering student in Mumbai. Open to internships.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anand Kalirana — IoT Engineer & Full-Stack Developer",
+    title: "Anand Kalirana — Full-Stack Developer",
     description:
-      "Engineering student passionate about IoT, full-stack development, and cybersecurity.",
+      "Full-stack developer and IoT engineering student in Mumbai. Open to internships.",
   },
   robots: {
     index: true,
@@ -46,6 +46,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Reenie+Beanie&display=swap"
+        />
+      </head>
       <body className="antialiased">
         <ThemeProvider
           attribute="class"

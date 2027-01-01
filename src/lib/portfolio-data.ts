@@ -15,6 +15,8 @@ export type Project = {
     screenshotBg: string;
     accentColor: string;
     tags: string[];
+    note: string | null;
+    outcome: string | null;
 };
 
 export type ExperienceItem = {
@@ -26,6 +28,9 @@ export type ExperienceItem = {
     category: string;
     description: string;
     side: string;
+    certText: string | null;
+    certUrl: string | null;
+    certImage: string | null;
 };
 
 export type SkillGroup = {
@@ -48,7 +53,9 @@ export async function getProjects(): Promise<Project[]> {
       image_url AS image,
       screenshot_bg AS "screenshotBg",
       accent_color AS "accentColor",
-      tags
+      tags,
+      note,
+      outcome
     FROM projects
     WHERE published = true
     ORDER BY sort_order ASC, created_at ASC
@@ -67,6 +74,9 @@ export async function getExperiences(): Promise<ExperienceItem[]> {
       status AS type,
       category,
       description,
+      cert_text AS "certText",
+      cert_url AS "certUrl",
+      cert_image AS "certImage",
       CASE WHEN ROW_NUMBER() OVER (ORDER BY sort_order, created_at) % 2 = 1 THEN 'left' ELSE 'right' END AS side
     FROM experiences
     WHERE published = true
