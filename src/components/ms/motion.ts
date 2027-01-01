@@ -86,7 +86,7 @@ export function startMotion(): () => void {
   /* ---- scroll engine: pinned prologue on roomy screens only ---- */
   const hero = d.getElementById("prologue")!;
     let api: { destroy: () => void } | null = null;
-  let wasDesk: boolean | null = null;
+  let wasDesk: number | null = null;
   const resetAct = (el: HTMLElement) => {
     el.style.removeProperty("height");
     el.classList.remove("sc-act--pinned");
@@ -98,12 +98,13 @@ export function startMotion(): () => void {
   };
   const setup = () => {
     const desk = innerWidth >= 1100 && innerHeight >= 720;
-    if (api && desk === wasDesk) return;
+    const key = desk ? 1 : 0;
+    if (api && key === wasDesk) return;
     if (api) {
       api.destroy();
       resetAct(hero);
     }
-    wasDesk = desk;
+    wasDesk = key;
     hero.setAttribute("data-sc-act", desk ? "pin" : "flow");
     hero.setAttribute("data-sc-span", "1.7");
     api = engine.mount(d);

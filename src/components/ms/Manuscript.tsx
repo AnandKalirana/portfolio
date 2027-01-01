@@ -1,6 +1,7 @@
 import type { ExperienceItem, Project, SkillGroup } from "@/lib/portfolio-data";
 import ContactForm from "./ContactForm";
 import Motion from "./Motion";
+import ProjectCarousel from "./ProjectCarousel";
 
 const GITHUB = "https://github.com/AnandKalirana";
 const LINKEDIN = "https://www.linkedin.com/in/anand-kalirana-572212310/";
@@ -32,9 +33,9 @@ function ThemeButton() {
   );
 }
 
-function ProjectRow({ p, index }: { p: Project; index: number }) {
+function ProjectRow({ p }: { p: Project }) {
   return (
-    <article className={`proj${index % 2 ? " flip" : ""}`} data-sc-in>
+    <article className="proj">
       <div className="shot">
         <i className="tape" />
         <div className="frame">
@@ -317,32 +318,32 @@ export default function Manuscript({
         </section>
 
         <section id="projects" data-sc-act="flow">
-          <div className="pan-stage">
-            <div className="pan-rail">
-              <div className="pcard head">
-                <div className="chap mono">
-                  <b>Chapter II</b>
-                  <i />
-                  <span>Featured Projects</span>
-                </div>
-                <div className="sec-head">
-                  <h2>
-                    Selected work. <em>Real-world thinking.</em>
-                  </h2>
-                  <p className="aside">A selection of projects where I applied engineering thinking to solve practical problems.</p>
-                </div>
-              </div>
-              {projects.map((p, i) => (
-                <ProjectRow key={p.name} p={p} index={i} />
-              ))}
-              <div className="pcard tail">
-                <p className="mono">End of selected work</p>
+          <div className="pcard head">
+            <div className="chap mono" data-sc-in>
+              <b>Chapter II</b>
+              <i />
+              <span>Featured Projects</span>
+            </div>
+            <div className="sec-head">
+              <h2 data-sc-in>
+                Selected work. <em>Real-world thinking.</em>
+              </h2>
+              <div className="aside" data-sc-in>
+                <p>A selection of projects where I applied engineering thinking to solve practical problems.</p>
                 <a className="btn" href="https://github.com/anandkalirana" target="_blank" rel="noopener noreferrer">
                   View All Projects →
                 </a>
               </div>
             </div>
           </div>
+        </section>
+
+        <section id="stack" data-sc-act="flow">
+          <ProjectCarousel labels={projects.map((p) => p.name)}>
+            {projects.map((p) => (
+              <ProjectRow key={p.name} p={p} />
+            ))}
+          </ProjectCarousel>
         </section>
 
         <section id="experience" data-sc-act="flow">
