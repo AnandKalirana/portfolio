@@ -85,8 +85,6 @@ export function startMotion(): () => void {
 
   /* ---- scroll engine: pinned prologue on roomy screens only ---- */
   const hero = d.getElementById("prologue")!;
-  const stack = d.getElementById("stack")!;
-  const stackSpan = stack.getAttribute("data-stack-span") || "3.5";
     let api: { destroy: () => void } | null = null;
   let wasDesk: number | null = null;
   const resetAct = (el: HTMLElement) => {
@@ -100,21 +98,15 @@ export function startMotion(): () => void {
   };
   const setup = () => {
     const desk = innerWidth >= 1100 && innerHeight >= 720;
-    const key = desk ? (innerHeight >= 740 ? 2 : 1) : 0;
+    const key = desk ? 1 : 0;
     if (api && key === wasDesk) return;
     if (api) {
       api.destroy();
       resetAct(hero);
-      resetAct(stack);
     }
     wasDesk = key;
     hero.setAttribute("data-sc-act", desk ? "pin" : "flow");
     hero.setAttribute("data-sc-span", "1.7");
-    // Card stack: pinned while project cards slide over each other. Needs room; else a plain list.
-    const stackOn = desk && innerHeight >= 740 && !reduce;
-    root.classList.toggle("stack-on", stackOn);
-    stack.setAttribute("data-sc-act", stackOn ? "pin" : "flow");
-    stack.setAttribute("data-sc-span", stackSpan);
     api = engine.mount(d);
   };
   setup();
@@ -128,8 +120,6 @@ export function startMotion(): () => void {
     if (api) {
       api.destroy();
       resetAct(hero);
-      resetAct(stack);
-      root.classList.remove("stack-on");
     }
   });
 

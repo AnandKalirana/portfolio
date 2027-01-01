@@ -1,6 +1,7 @@
 import type { ExperienceItem, Project, SkillGroup } from "@/lib/portfolio-data";
 import ContactForm from "./ContactForm";
 import Motion from "./Motion";
+import ProjectCarousel from "./ProjectCarousel";
 
 const GITHUB = "https://github.com/AnandKalirana";
 const LINKEDIN = "https://www.linkedin.com/in/anand-kalirana-572212310/";
@@ -32,9 +33,9 @@ function ThemeButton() {
   );
 }
 
-function ProjectRow({ p, index }: { p: Project; index: number }) {
+function ProjectRow({ p }: { p: Project }) {
   return (
-    <article className={`proj${index % 2 ? " flip" : ""}`} style={{ "--k": index, zIndex: index + 1 } as React.CSSProperties}>
+    <article className="proj">
       <div className="shot">
         <i className="tape" />
         <div className="frame">
@@ -337,14 +338,12 @@ export default function Manuscript({
           </div>
         </section>
 
-        <section id="stack" data-sc-act="flow" data-stack-span={(projects.length * 0.95 + 0.7).toFixed(2)}>
-          <div className="stack-stage" data-sc-stage>
-            <div className="pan-rail" style={{ "--nm1": Math.max(projects.length - 1, 1) } as React.CSSProperties}>
-              {projects.map((p, i) => (
-                <ProjectRow key={p.name} p={p} index={i} />
-              ))}
-            </div>
-          </div>
+        <section id="stack" data-sc-act="flow">
+          <ProjectCarousel labels={projects.map((p) => p.name)}>
+            {projects.map((p) => (
+              <ProjectRow key={p.name} p={p} />
+            ))}
+          </ProjectCarousel>
         </section>
 
         <section id="experience" data-sc-act="flow">
