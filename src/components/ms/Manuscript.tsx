@@ -150,6 +150,7 @@ export default function Manuscript({
           __html: `try{var m=localStorage.getItem('ms-theme');var n=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?1:0;var r=document.documentElement;r.style.setProperty('--night',n);r.style.colorScheme=n?'dark':'light'}catch(e){}`,
         }}
       />
+      <span id="top" aria-hidden="true" />
       <span data-sc-progress aria-hidden="true" />
 
       <div className="bar" id="bar">
@@ -173,32 +174,6 @@ export default function Manuscript({
         </nav>
       </div>
 
-      <aside className="rail" id="top">
-        <a className="who" href="#top">
-          <span className="mark">AK</span>Anand Kalirana
-        </a>
-        <nav aria-label="Contents">
-          <div className="mono" style={{ color: "var(--ink-2)", marginBottom: ".8rem" }}>
-            Contents
-          </div>
-          <ol className="toc">
-            {[["prologue", "—", "Prologue"], ["about", "I", "About Me"], ["projects", "II", "Projects"], ["experience", "III", "Experience"], ["skills", "IV", "Technical Skills"], ["contact", "V", "Get In Touch"]].map(([id, n, label]) => (
-              <li key={id}>
-                <a href={`#${id}`} data-s={id}>
-                  <b>{n}</b>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="rail-act">
-          <a className="btn solid" href={resumeHref} target="_blank" rel="noopener noreferrer">
-            Resume ↓
-          </a>
-          <ThemeButton />
-        </div>
-      </aside>
 
       <main>
         <section id="prologue" data-sc-act="flow">
