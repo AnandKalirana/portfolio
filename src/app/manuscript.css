@@ -280,3 +280,22 @@ html.js [data-sc-in],html.js [data-sc-cue],html.js .flow:not(.in) .steps li,html
 .ms .pan-rail>.proj{margin-block:0 3rem;padding-block:2.6rem;padding-inline:clamp(24px,3.4vw,48px);background:var(--paper-2);box-shadow:0 1px 0 var(--rule),0 22px 40px -26px var(--shade);border-top:0;max-width:calc(1080px - 2*clamp(24px,4vw,56px));width:calc(100% - 2*clamp(24px,4vw,56px))}
 .ms .pan-rail>.proj .shot .frame{background:#F7F2E6}
 .ms .pcard.tail{padding-block:.5rem 4.5rem}
+
+.ms .pcard.head .aside{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}
+.ms #projects .pcard.head{padding-bottom:1rem}
+.ms #stack{border-top:0}
+.ms #stack .pan-rail{max-width:1080px;margin-inline:auto;padding:0 clamp(16px,4vw,56px);width:100%}
+.ms #stack .pan-rail>.proj{width:100%;max-width:none;margin-inline:0}
+/* Card stack (desktop, JS adds html.stack-on): cards slide in from the right over the previous one. */
+html.stack-on .ms #stack .stack-stage{display:flex;align-items:center;justify-content:center;padding-inline:clamp(24px,4vw,56px)}
+html.stack-on .ms #stack .pan-rail{--q:calc(clamp(0,(var(--sc-p,1) - .05)/.9,1)*var(--nm1));position:relative;height:min(84svh,720px);padding:0;margin:0;max-width:1000px}
+html.stack-on .ms #stack .pan-rail>.proj{--e:clamp(0,calc(var(--q) - var(--k) + 1),1);--dp:clamp(0,calc(var(--q) - var(--k)),3);position:absolute;inset:0;margin:0;width:100%;padding-block:1.8rem;gap:2rem;align-items:center;overflow:hidden;
+  transform:translate3d(calc((1 - var(--e))*112% - var(--dp)*34px),0,0) scale(calc(1 - var(--dp)*.045));transform-origin:0 50%;will-change:transform;
+  box-shadow:0 1px 0 var(--rule),-18px 0 36px -22px var(--shade),0 26px 50px -28px var(--shade)}
+html.stack-on .ms #stack .pan-rail>.proj::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:calc(var(--dp)*.22);pointer-events:none}
+html.stack-on .ms #stack .proj .desc{font-size:.98rem;margin-bottom:.9rem}
+html.stack-on .ms #stack .proj h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:.6rem}
+html.stack-on .ms #stack .proj .note{margin-bottom:.6rem}
+html.stack-on .ms #stack .proj .out{margin-bottom:.9rem;font-size:.9rem}
+html.stack-on .ms #stack .proj .spec{margin-bottom:1rem}
+html.stack-on .ms #stack .proj .spec div{padding:.4rem 0}
