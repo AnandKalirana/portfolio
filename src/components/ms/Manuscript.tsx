@@ -141,7 +141,6 @@ export default function Manuscript({
   portraitSrc: string;
   resumeHref: string;
 }) {
-  const panSpan = (projects.length + 1) * 1.1;
   return (
     <div className="ms">
       {/* Apply a saved dark choice before first paint */}
@@ -317,8 +316,8 @@ export default function Manuscript({
           </div>
         </section>
 
-        <section id="projects" data-sc-act="flow" data-pan-span={panSpan.toFixed(1)}>
-          <div className="pan-stage" data-sc-stage>
+        <section id="projects" data-sc-act="flow">
+          <div className="pan-stage">
             <div className="pan-rail">
               <div className="pcard head">
                 <div className="chap mono">
@@ -332,9 +331,6 @@ export default function Manuscript({
                   </h2>
                   <p className="aside">A selection of projects where I applied engineering thinking to solve practical problems.</p>
                 </div>
-                <a className="skip mono" href="#experience">
-                  Skip to experience ↓
-                </a>
               </div>
               {projects.map((p, i) => (
                 <ProjectRow key={p.name} p={p} index={i} />
@@ -345,9 +341,6 @@ export default function Manuscript({
                   View All Projects →
                 </a>
               </div>
-            </div>
-            <div className="pen" aria-hidden="true">
-              <b />
             </div>
           </div>
         </section>

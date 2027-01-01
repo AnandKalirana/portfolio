@@ -83,12 +83,9 @@ export function startMotion(): () => void {
   };
   apply(target());
 
-  /* ---- scroll engine: sideways rail and pinned prologue on roomy screens only ---- */
+  /* ---- scroll engine: pinned prologue on roomy screens only ---- */
   const hero = d.getElementById("prologue")!;
-  const proj = d.getElementById("projects")!;
-  const panRail = proj.querySelector<HTMLElement>(".pan-rail")!;
-  const panSpan = proj.getAttribute("data-pan-span") || "4.4";
-  let api: { destroy: () => void } | null = null;
+    let api: { destroy: () => void } | null = null;
   let wasDesk: boolean | null = null;
   const resetAct = (el: HTMLElement) => {
     el.style.removeProperty("height");
@@ -104,17 +101,11 @@ export function startMotion(): () => void {
     if (api && desk === wasDesk) return;
     if (api) {
       api.destroy();
-      [hero, proj].forEach(resetAct);
-      panRail.style.transform = "";
-      panRail.removeAttribute("data-sc-pan");
+      resetAct(hero);
     }
     wasDesk = desk;
-    root.classList.toggle("pan-on", desk);
     hero.setAttribute("data-sc-act", desk ? "pin" : "flow");
     hero.setAttribute("data-sc-span", "1.7");
-    proj.setAttribute("data-sc-act", desk ? "pan" : "flow");
-    proj.setAttribute("data-sc-span", panSpan);
-    if (desk) panRail.setAttribute("data-sc-pan", "0.04");
     api = engine.mount(d);
   };
   setup();
@@ -127,9 +118,7 @@ export function startMotion(): () => void {
     clearTimeout(rt);
     if (api) {
       api.destroy();
-      [hero, proj].forEach(resetAct);
-      panRail.style.transform = "";
-      root.classList.remove("pan-on");
+      resetAct(hero);
     }
   });
 

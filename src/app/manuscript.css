@@ -164,26 +164,8 @@ html.js .flow:not(.in) .steps li{opacity:0;transform:scale(1.5) rotate(-6deg)}
 .ms .flow p{margin-top:1.1rem;font-size:.92rem;color:var(--ink-2)}
 .ms .flow .feat{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
 .ms .flow .feat span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:.2rem .5rem}
-.ms .skip{display:none;margin-top:1.4rem;color:var(--ink-2)}
-html.pan-on .skip{display:inline-block}
 .ms .pcard.tail{padding-block:3rem}
 .ms .pcard.tail p{color:var(--ink-2);margin-bottom:1.2rem;max-width:18rem}
-.ms .pen{display:none}
-html.pan-on #projects{border-top:0}
-html.pan-on .pan-stage{display:flex;align-items:center}
-html.pan-on .pan-rail{display:flex;align-items:center;gap:clamp(2.5rem,5vw,5rem);padding:0 12vw 0 calc(var(--rail) + clamp(24px,4vw,56px));will-change:transform;flex:none}
-html.pan-on .pcard{flex:none}
-html.pan-on .pcard.head{width:min(30rem,34vw)}
-html.pan-on .pcard.head .sec-head{display:block;margin:0}
-html.pan-on .pcard.head .aside{margin-top:1.6rem}
-html.pan-on .pan-rail .proj{width:min(64rem,64vw);padding:0;border-top:0;gap:2.4rem}
-html.pan-on .pcard.tail{width:20rem}
-html.pan-on .pen{display:block;position:absolute;left:calc(var(--rail) + clamp(24px,4vw,56px));right:clamp(24px,4vw,56px);bottom:2.2rem;height:2px;background:var(--rule)}
-html.pan-on .pen b{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--sc-p,0))}
-html:not(.pan-on) .pan-rail{padding-block:0}
-html:not(.pan-on) .pcard.head{padding-block:5.5rem 0}
-html:not(.pan-on) .pcard.head,html:not(.pan-on) .pan-rail>.proj,html:not(.pan-on) .pcard.tail{max-width:1080px;margin-inline:auto;padding-inline:clamp(24px,4vw,56px)}
-html:not(.pan-on) .pcard.tail{padding-bottom:4rem}
 .ms .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);position:relative}
 .ms .log::before{content:"";position:absolute;left:calc(9.5rem + 1.2rem);top:0;bottom:0;width:2px;background:var(--red);transform-origin:50% 0;transform:scaleY(clamp(0,calc((var(--sc-p,1) - .18) * 1.9),1));opacity:.7}
 .ms .log li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2.4rem;padding:1.9rem 0;border-bottom:1px solid var(--rule)}
@@ -291,3 +273,10 @@ html.js [data-sc-in],html.js [data-sc-cue],html.js .flow:not(.in) .steps li,html
 .ms .memo .res{margin-top:1rem;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em}
 .ms .memo .res.ok{color:var(--ink)}
 .ms .memo .res.bad{color:var(--red)}
+
+.ms .pcard.head{padding-block:5.5rem 0}
+.ms .pcard.head,.ms .pan-rail>.proj,.ms .pcard.tail{max-width:1080px;margin-inline:auto;padding-inline:clamp(24px,4vw,56px)}
+.ms .pcard.head .sec-head{margin-bottom:2.4rem}
+.ms .pan-rail>.proj{margin-block:0 3rem;padding-block:2.6rem;padding-inline:clamp(24px,3.4vw,48px);background:var(--paper-2);box-shadow:0 1px 0 var(--rule),0 22px 40px -26px var(--shade);border-top:0;max-width:calc(1080px - 2*clamp(24px,4vw,56px));width:calc(100% - 2*clamp(24px,4vw,56px))}
+.ms .pan-rail>.proj .shot .frame{background:#F7F2E6}
+.ms .pcard.tail{padding-block:.5rem 4.5rem}
